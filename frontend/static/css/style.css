@@ -1,0 +1,212 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --surface: #ffffff;
+  --surface-alt: #f8f9ff;
+  --brand: #4f46e5;
+  --brand-dark: #4338ca;
+  --muted: #6b7280;
+  --border: rgba(99, 102, 241, .12);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.12), transparent 28%),
+              linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  color: #111827;
+}
+
+.navbar-glass {
+  background: rgba(31, 41, 55, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.card,
+.card-body,
+.list-group-item,
+.form-control,
+.form-select {
+  border-radius: 1rem;
+}
+
+.card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.card .card-title,
+.card .card-header {
+  font-weight: 700;
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn-outline-primary {
+  color: var(--brand);
+  border-color: rgba(79, 70, 229, 0.3);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.16);
+}
+
+.page-header {
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(59, 130, 246, 0.06));
+  border: 1px solid rgba(79, 70, 229, 0.12);
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.metric-card {
+  min-height: 150px;
+}
+
+.metric-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-card h5 {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.metric-card .metric-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.metric-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+.metric-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 50px rgba(15, 23, 42, 0.12);
+}
+.metric-card.fade-click { opacity: 0.6; transform: scale(0.98); }
+
+/* Project cards hover */
+.project-card,
+.project-summary-card,
+.quick-actions-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  cursor: default;
+}
+.project-card:hover,
+.project-summary-card:hover,
+.quick-actions-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12);
+}
+
+/* Make project cards feel clickable */
+.project-card .card-body,
+.project-summary-card .card-body {
+  cursor: pointer;
+}
+
+/* Emphasize recent tasks and list item hover */
+.list-group-item.task-item {
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.list-group-item.task-item:hover {
+  transform: translateY(-4px);
+  background-color: #fbfbfe;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+}
+
+/* Quick action buttons lift slightly on hover */
+.quick-actions-card .btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.quick-actions-card .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.task-item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+.status-pill {
+  border-radius: 999px;
+  padding: 0.45em 0.85em;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status-todo {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.status-progress {
+  background: rgba(250, 204, 21, 0.15);
+  color: #b45309;
+}
+
+.status-done {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.status-overdue {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.list-group-item {
+  border: none;
+  margin-bottom: 0.75rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.list-group-item:last-child {
+  margin-bottom: 0;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.footer-note {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-top: 2rem;
+}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h1>Tasks</h1>
+      <p class="text-muted mb-0">All tasks assigned to you or in your projects.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+      <a href="{{ url_for('create_project') }}" class="btn btn-primary">Create Project</a>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    {% if tasks %}
+    <div class="list-group">
+      {% for task in tasks %}
+      <div class="list-group-item task-item">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h6 class="mb-1">{{ task.title }}</h6>
+            <p class="mb-1 text-muted">Project: {{ task.project.name }}</p>
+            <div class="small text-muted">Assigned to {{ task.assignee.username }}{% if task.due_date %} · Due {{ task.due_date }}{% endif %}</div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <span class="status-pill {% if task.status == 'To Do' %}status-todo{% elif task.status == 'In Progress' %}status-progress{% else %}status-done{% endif %}">{{ task.status }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>No tasks to show.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

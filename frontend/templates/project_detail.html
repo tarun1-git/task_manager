@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h1>{{ project.name }}</h1>
+      <p class="text-muted mb-0">Owned by {{ project.owner.username }} · Created {{ project.created_at }}</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+      <a class="btn btn-outline-primary" href="{{ url_for('list_projects') }}">Back to Projects</a>
+    </div>
+  </div>
+</div>
+
+<div class="mb-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <p class="mb-0">{{ project.description or 'No description provided.' }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card project-summary-card shadow-sm border-0 p-4">
+      <h6 class="text-muted text-uppercase mb-3">Members</h6>
+      <p class="display-6 mb-0">{{ members | length }}</p>
+      <p class="text-muted mb-0">Team members with access to this project.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card project-summary-card shadow-sm border-0 p-4">
+      <h6 class="text-muted text-uppercase mb-3">Tasks</h6>
+      <p class="display-6 mb-0">{{ tasks | length }}</p>
+      <p class="text-muted mb-0">Tasks currently defined for the project.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card project-summary-card shadow-sm border-0 p-4">
+      <h6 class="text-muted text-uppercase mb-3">Owner</h6>
+      <p class="display-6 mb-0">{{ project.owner.username }}</p>
+      <p class="text-muted mb-0">Project owner and administrator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="mb-1">Tasks</h4>
+            <p class="text-muted mb-0">Manage task status and assignment details.</p>
+          </div>
+          <span class="badge bg-secondary py-2 px-3">{{ tasks | length }}</span>
+        </div>
+
+        {% if tasks %}
+        <div class="list-group">
+          {% for task in tasks %}
+          <div class="list-group-item task-item">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h6 class="mb-1">{{ task.title }}</h6>
+                <p class="mb-1 text-muted">{{ task.description or 'No description' }}</p>
+                <div class="small text-muted">Assigned to {{ task.assignee.username }}{% if task.due_date %} · Due {{ task.due_date }}{% endif %}</div>
+              </div>
+              <div class="col-md-4 text-md-end pt-3 pt-md-0">
+                <div class="d-flex justify-content-md-end align-items-center gap-2 flex-wrap">
+                  <span class="status-pill {% if task.status == 'To Do' %}status-todo{% elif task.status == 'In Progress' %}status-progress{% else %}status-done{% endif %}">{{ task.status }}</span>
+                  <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="mb-0">No tasks yet. Use the form to create a new task.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Project Members</h5>
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item">Owner: <strong>{{ project.owner.username }}</strong></li>
+          {% for member in members[1:] %}
+          <li class="list-group-item">{{ member.username }}</li>
+          {% endfor %}
+        </ul>
+        {% if current_user.is_admin() or current_user.id == project.owner_id %}
+        <form method="post" action="{{ url_for('add_member', project_id=project.id) }}">
+          {{ add_member_form.hidden_tag() }}
+          <div class="mb-3">{{ add_member_form.email.label(class_='form-label') }}{{ add_member_form.email(class_='form-control') }}</div>
+          <button class="btn btn-primary w-100">Add Member</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Create Task</h5>
+        <form method="post" action="{{ url_for('create_task', project_id=project.id) }}">
+          {{ task_form.hidden_tag() }}
+          <div class="mb-3">{{ task_form.title.label(class_='form-label') }}{{ task_form.title(class_='form-control') }}</div>
+          <div class="mb-3">{{ task_form.description.label(class_='form-label') }}{{ task_form.description(class_='form-control', rows=3) }}</div>
+          <div class="mb-3">{{ task_form.assignee_email.label(class_='form-label') }}{{ task_form.assignee_email(class_='form-control') }}</div>
+          <div class="mb-3">{{ task_form.due_date.label(class_='form-label') }}{{ task_form.due_date(class_='form-control') }}</div>
+          <div class="mb-3">{{ task_form.status.label(class_='form-label') }}{{ task_form.status(class_='form-select') }}</div>
+          <button type="submit" class="btn btn-primary w-100">Create Task</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
