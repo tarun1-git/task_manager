@@ -260,8 +260,7 @@ def project_detail(project_id):
         task_form=new_task_form,
         add_member_form=add_member_form,
     )
-
-
+/* help */
 @app.route("/projects/<int:project_id>/add-member", methods=["POST"])
 @login_required
 def add_member(project_id):
